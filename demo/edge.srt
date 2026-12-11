@@ -1,0 +1,26 @@
+1
+00:00:01,000 --> 00:00:03,200
+No index prefix case: this cue has an explicit number.
+
+2
+00:00:03,100 --> 00:00:05,000
+<Together> Overlapping the previous cue by 100ms.{\an8}
+
+3
+00:00:05,000 --> 00:00:07,500
+<i>Italic</i> tags get stripped, commas keep the text readable.
+
+00:00:07,500 --> 00:00:09,000
+This block has no sequence number at all.
+
+4
+00:00:09,000 --> 00:00:11,000
+   
+
+5
+00:00:11,000 --> 00:00:13,400
+Last line before a very long sentence — wait for it.
+
+6
+00:00:13,400 --> 00:00:19,000
+This is a deliberately long cue used to check wrapping, weak forms and sense-group splitting in the shadowing panel, because real sitcom lines do run long.

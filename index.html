@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ctext y='26' font-size='26'%3E%F0%9F%8E%AC%3C/text%3E%3C/svg%3E" />
+    <link rel="manifest" href="/amei-danci/manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="/amei-danci/pwa-icon.svg" />
+    <meta name="theme-color" content="#070a10" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>阿美点词 · 美剧点词学英语</title>
+    <meta name="description" content="导入视频与字幕，点字幕里的词就能查释义、音标、俚语与语境解析，并一键收入生词本。" />
+    <script type="module" crossorigin src="/amei-danci/assets/index-ekh4mMR9.js"></script>
+    <link rel="stylesheet" crossorigin href="/amei-danci/assets/index-DhbxWMuE.css">
+  <link rel="manifest" href="/amei-danci/manifest.webmanifest"><script id="vite-plugin-pwa:register-sw" src="/amei-danci/registerSW.js"></script></head>
+  <body>
+    <div id="root"></div>
+    <script>
+      // 缓存自愈看门狗：启动 2.5 秒后核对服务器上的入口脚本。
+      // 1) 页面白屏（旧入口脚本已被重新构建清掉）或 2) 本页入口和服务器不一致（浏览器/SW 钉着旧缓存）
+      //    → 自动刷新一次；刷新后仍旧 → 注销 ServiceWorker 再刷一次；最多两次，避免死循环。
+      // 离线时 fetch 失败 → 保持缓存可用，不影响离线学习。
+      ;(function () {
+        var KEY = 'amei.selfheal'
+        function entryOf(html) { var m = html.match(/\/assets\/index-[^"']+\.js/); return m ? m[0] : '' }
+        function mine() {
+          var s = document.querySelector('script[type="module"][src*="/assets/index-"]')
+          return s ? s.getAttribute('src') : ''
+        }
+        setTimeout(function () {
+          fetch('/index.html?amei-check=' + Date.now(), { cache: 'no-store' })
+            .then(function (r) { return r.ok ? r.text() : '' })
+            .then(function (html) {
+              var server = entryOf(html), cur = mine()
+              if (!server || !cur) return // dev 模式或拿不到入口：不管
+              var root = document.getElementById('root')
+              var step = Number(sessionStorage.getItem(KEY) || 0)
+              if (server === cur && root && root.childElementCount > 0) { sessionStorage.removeItem(KEY); return }
+              if (step === 0) { sessionStorage.setItem(KEY, '1'); location.reload() }
+              else if (step === 1) {
+                sessionStorage.setItem(KEY, '2')
+                var done = function () { location.reload() }
+                if (navigator.serviceWorker && navigator.serviceWorker.getRegistrations) {
+                  navigator.serviceWorker.getRegistrations().then(function (rs) {
+                    Promise.all(rs.map(function (r) { return r.unregister() })).then(done, done)
+                  }, done)
+                } else done()
+              }
+            })
+            .catch(function () { /* 离线：继续用缓存 */ })
+        }, 2500)
+      })()
+    </script>
+  </body>
+</html>

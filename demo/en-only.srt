@@ -1,0 +1,11 @@
+1
+00:00:00,500 --> 00:00:02,500
+Okay, well, then we should probably get you home.
+
+2
+00:00:02,600 --> 00:00:04,500
+It's a tough thing to do.
+
+3
+00:00:04,600 --> 00:00:07,000
+Thank you for walking me through it.
